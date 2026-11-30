@@ -5,5 +5,5 @@
 # Names should be added to this file as:
 # Name or Organization <email address>
 
-Amro Abdalla
+Osama Refaai (https://github.com/osamarefaai)
 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
