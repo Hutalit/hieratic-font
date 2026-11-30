@@ -1,0 +1,37 @@
+# Build configuration for gftools-builder (`gftools builder <this file>`).
+# See https://github.com/googlefonts/gftools/tree/main/Lib/gftools/builder
+#
+# The only hand-edited source is HoaleCursive-Regular.ufo. It was recovered
+# from the first published TTF (tests/reference/HoaleCursive-Original.ttf)
+# by sources/ttf2ufo.py.
+sources:
+  - HoaleCursive.designspace
+familyName: "Hoale Cursive"
+
+# Hoale Cursive is a single static TTF, unhinted.
+buildVariable: false
+buildOTF: false
+buildWebfont: true
+autohintTTF: false
+
+# Latin for the Google Fonts catalogue, like Noto's Google Fonts builds: the
+# GF_Latin_Core glyph set, taken from a tagged release of Noto Sans (the same
+# release Thoth uses). The builder downloads it on the first build. Glyphs the
+# font already has (the space and the no-break space) are kept.
+includeSubsets:
+  - from:
+      repo: notofonts/latin-greek-cyrillic@NotoSans-v2.015
+      path: sources/NotoSans.glyphspackage
+    name: GF_Latin_Core
+  # The dotted circle, which shaping engines show under a combining mark
+  # that has no base letter.
+  - from:
+      repo: notofonts/latin-greek-cyrillic@NotoSans-v2.015
+      path: sources/NotoSans.glyphspackage
+    ranges:
+      - start: 0x25CC
+        end: 0x25CC
+
+# The outlines are TrueType quadratic curves; only skia-pathops removes
+# overlaps on those without converting them to cubic first.
+extraFontmakeArgs: "--overlaps-backend pathops"

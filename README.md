@@ -1,0 +1,49 @@
+# Hoale Cursive
+
+**Hoale Cursive** is an open-source font that draws Egyptian hieroglyphs in hieratic, the cursive hand Egyptian scribes wrote with a reed pen.
+
+Hieratic has no Unicode code points of its own: it is written with the code points of the Egyptian Hieroglyphs block (U+13000–U+1342F), and the font gives them hieratic shapes. Type or paste ordinary hieroglyph text and it shows in hieratic.
+
+- **Signs:** 331 hieroglyphs from Gardiner's sign list (U+13000–U+1342C), drawn as hieratic.
+- **Groups:** 179 hand-drawn ligatures. Where hieratic joins two or three signs into one group, the font replaces the sequence with one joined form, through the OpenType feature `clig`. Turn `clig` off (CSS `font-feature-settings: "clig" 0`; HarfBuzz `-clig`) to see the separate signs. To keep two particular signs apart, put a ZWNJ (U+200C) between them.
+- **Latin:** the Google Fonts Latin core set, taken from Noto Sans, so the font also covers transliteration notes, punctuation and digits.
+
+The font is a single static TTF, unhinted. It has no glyphs for the Unicode hieroglyph format controls (U+13430–U+13455), so it does not stack signs into quadrats.
+
+## Building
+
+This repository follows the [Google Fonts project template](https://github.com/googlefonts/googlefonts-project-template), so the font builds with Google's own tools and can later be submitted to Google Fonts. GitHub Actions builds and tests it on every push. To build it on your own computer:
+
+```bash
+make build   # builds fonts/ttf/HoaleCursive-Regular.ttf and the WOFF2 with gftools builder
+make test    # checks the shaping against the original TTF, then runs fontspector (Google Fonts profile)
+make proof   # HTML proofs in out/proof (needs diff3proof)
+```
+
+`sources/config.yaml` sets up `gftools builder`. It builds from `sources/HoaleCursive.designspace`, whose only source is `sources/HoaleCursive-Regular.ufo`, and adds the Latin glyphs from a tagged Noto Sans release, which it downloads on the first build. Built fonts are not committed. A tag (e.g. `v1.000`) makes CI attach a zip of the fonts to a release.
+
+## Where the source came from
+
+The font was first published only as a compiled TTF. `sources/ttf2ufo.py` recovered the UFO from it once (see the script's header): every outline, advance and ligature rule is copied unchanged. Two things changed. Glyphs got valid AGL names (`u1300a` became `u1300A`, `___73` became `u1320E_u1308B`). The empty `kern` table and the empty GPOS `kern` feature were dropped. That TTF is kept as `tests/reference/HoaleCursive-Original.ttf`. `tests/test_shaping.py` shapes about 130,000 texts with HarfBuzz in the original and in the build, under six script and feature settings. It fails on any difference in glyph, cluster, advance or offset.
+
+Changes made for Google Fonts, none of them to a drawing:
+
+- name table: copyright holder, OFL licence text and URL (name IDs 0, 13, 14);
+- vertical metrics: no line gaps; hhea and typo ascender 970, descender −315; `USE_TYPO_METRICS` set; win ascent 1019 and descent 315 cover every glyph. The line is now 1.25 em high. In the original it was 1.09 em, which Google Fonts does not allow;
+- a no-break space as wide as the space, and a dotted circle from Noto Sans;
+- a `meta` table naming the design script (`Egyh`, hieratic) and the supported scripts (`Egyp`, `Egyh`, `Latn`);
+- `gasp` and `prep` set for an unhinted font by `gftools fix`.
+
+## License
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at https://openfontlicense.org
+
+The Latin glyphs come from [Noto Sans](https://github.com/notofonts/latin-greek-cyrillic), Copyright 2022 The Noto Project Authors, also under the OFL.
+
+## Repository layout
+
+- `sources/` – the UFO source, the designspace, the builder configuration and the one-off importer.
+- `tests/` – the shaping test and the original TTF it compares against.
+- `documentation/` – the Google Fonts description.
+- `scripts/`, `Makefile`, `.github/`, `requirements.txt` – from the Google Fonts project template (`.templaterc.json`).
