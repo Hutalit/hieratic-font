@@ -87,7 +87,8 @@ jobs:
 
   deploy:
     name: Deploy results to GitHub Pages
-    if: ${{ github.ref_name == github.event.repository.default_branch }}
+    # Runs only once GitHub Pages is enabled in the repository settings.
+    if: ${{ github.ref_name == github.event.repository.default_branch && github.event.repository.has_pages }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
