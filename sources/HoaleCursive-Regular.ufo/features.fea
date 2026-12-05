@@ -55,6 +55,11 @@ lookup hieratic_ligatures {
     sub u13123 u133E4 by u13123_u133E4;
     sub u1312B u133CF by u1312B_u133CF;
     sub u13132 u130BB by u13132_u130BB;
+    sub u13133 u130BB by u13132_u130BB;
+    sub u13134 u130BB by u13132_u130BB;
+    sub u13135 u130BB by u13132_u130BB;
+    sub u13136 u130BB by u13132_u130BB;
+    sub u13137 u130BB by u13132_u130BB;
     sub u1313F u1320E by u1313F_u1320E;
     sub u1313F u133CF by u1313F_u133CF;
     sub u13153 u1309D by u13153_u1309D;
@@ -112,6 +117,8 @@ lookup hieratic_ligatures {
     sub u13216 u1340D by u13216_u1340D;
     sub u1321C u13216 by u1321C_u13216;
     sub u1321C u133CF by u1321C_u133CF;
+    sub u13219 u13216 by u1321C_u13216;
+    sub u13219 u133CF by u1321C_u133CF;
     sub u1321E u133CF by u1321E_u133CF;
     sub u13250 u133CF by u13250_u133CF;
     sub u13250 u133E4 by u13250_u133E4;
