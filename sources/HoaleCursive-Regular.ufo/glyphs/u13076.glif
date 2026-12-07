@@ -36,7 +36,7 @@
       <point x="187" y="636"/>
       <point x="170" y="607" type="qcurve" smooth="yes"/>
       <point x="146" y="568"/>
-      <point x="113" y="521" type="qcurve" smooth="yes"/>
+      <point x="113" y="520" type="qcurve" smooth="yes"/>
       <point x="81" y="473"/>
       <point x="66" y="446" type="qcurve"/>
       <point x="60" y="433"/>
@@ -69,13 +69,13 @@
       <point x="276" y="276" type="qcurve"/>
       <point x="274" y="282"/>
       <point x="270" y="286" type="qcurve"/>
-      <point x="265" y="295"/>
-      <point x="255" y="308" type="qcurve"/>
-      <point x="246" y="322"/>
-      <point x="235" y="337" type="qcurve" smooth="yes"/>
-      <point x="219" y="359"/>
-      <point x="203" y="379" type="qcurve" smooth="yes"/>
-      <point x="188" y="399"/>
+      <point x="262" y="299"/>
+      <point x="245" y="322" type="qcurve" smooth="yes"/>
+      <point x="229" y="346"/>
+      <point x="213" y="366" type="qcurve"/>
+      <point x="203" y="380"/>
+      <point x="194" y="390" type="qcurve"/>
+      <point x="186" y="401"/>
       <point x="182" y="404" type="qcurve"/>
       <point x="173" y="410"/>
       <point x="170" y="421" type="qcurve"/>

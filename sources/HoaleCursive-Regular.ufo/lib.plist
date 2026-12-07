@@ -8,7 +8,31 @@
       <string>uni0000</string>
       <string>uni000D</string>
       <string>space</string>
+      <string>exclam</string>
+      <string>quotedbl</string>
+      <string>numbersign</string>
+      <string>percent</string>
+      <string>quotesingle</string>
+      <string>asterisk</string>
+      <string>plus</string>
+      <string>comma</string>
+      <string>hyphen</string>
+      <string>period</string>
+      <string>slash</string>
+      <string>colon</string>
+      <string>semicolon</string>
+      <string>equal</string>
+      <string>question</string>
       <string>uni00A0</string>
+      <string>uni2010</string>
+      <string>uni2011</string>
+      <string>uni2012</string>
+      <string>endash</string>
+      <string>emdash</string>
+      <string>quoteleft</string>
+      <string>quoteright</string>
+      <string>quotedblleft</string>
+      <string>quotedblright</string>
       <string>u13000</string>
       <string>u13001</string>
       <string>u13003</string>
@@ -156,6 +180,7 @@
       <string>u131C5</string>
       <string>u131C7</string>
       <string>u131CB</string>
+      <string>u131CC</string>
       <string>u131CE</string>
       <string>u131CF</string>
       <string>u131D2</string>
@@ -332,6 +357,7 @@
       <string>u133E4</string>
       <string>u133E5</string>
       <string>u133ED</string>
+      <string>u133F2</string>
       <string>u133F6</string>
       <string>u133FA</string>
       <string>u133FB</string>

@@ -4,6 +4,48 @@
   <dict>
     <key>.notdef</key>
     <string>_notdef.glif</string>
+    <key>asterisk</key>
+    <string>asterisk.glif</string>
+    <key>colon</key>
+    <string>colon.glif</string>
+    <key>comma</key>
+    <string>comma.glif</string>
+    <key>emdash</key>
+    <string>emdash.glif</string>
+    <key>endash</key>
+    <string>endash.glif</string>
+    <key>equal</key>
+    <string>equal.glif</string>
+    <key>exclam</key>
+    <string>exclam.glif</string>
+    <key>hyphen</key>
+    <string>hyphen.glif</string>
+    <key>numbersign</key>
+    <string>numbersign.glif</string>
+    <key>percent</key>
+    <string>percent.glif</string>
+    <key>period</key>
+    <string>period.glif</string>
+    <key>plus</key>
+    <string>plus.glif</string>
+    <key>question</key>
+    <string>question.glif</string>
+    <key>quotedbl</key>
+    <string>quotedbl.glif</string>
+    <key>quotedblleft</key>
+    <string>quotedblleft.glif</string>
+    <key>quotedblright</key>
+    <string>quotedblright.glif</string>
+    <key>quoteleft</key>
+    <string>quoteleft.glif</string>
+    <key>quoteright</key>
+    <string>quoteright.glif</string>
+    <key>quotesingle</key>
+    <string>quotesingle.glif</string>
+    <key>semicolon</key>
+    <string>semicolon.glif</string>
+    <key>slash</key>
+    <string>slash.glif</string>
     <key>space</key>
     <string>space.glif</string>
     <key>u13000</key>
@@ -274,6 +316,8 @@
     <string>u13131.glif</string>
     <key>u13132</key>
     <string>u13132.glif</string>
+    <key>u13132_u130BB</key>
+    <string>u13132_u130B_B_.glif</string>
     <key>u13133</key>
     <string>u13133.glif</string>
     <key>u13134</key>
@@ -284,8 +328,6 @@
     <string>u13136.glif</string>
     <key>u13137</key>
     <string>u13137.glif</string>
-    <key>u13132_u130BB</key>
-    <string>u13132_u130B_B_.glif</string>
     <key>u13139</key>
     <string>u13139.glif</string>
     <key>u1313F</key>
@@ -444,6 +486,8 @@
     <string>u131C_7.glif</string>
     <key>u131CB</key>
     <string>u131C_B_.glif</string>
+    <key>u131CC</key>
+    <string>u131C_C_.glif</string>
     <key>u131CE</key>
     <string>u131C_E_.glif</string>
     <key>u131CF</key>
@@ -994,6 +1038,8 @@
     <string>u133E_D__u133C_F_.glif</string>
     <key>u133ED_u133DB</key>
     <string>u133E_D__u133D_B_.glif</string>
+    <key>u133F2</key>
+    <string>u133F_2.glif</string>
     <key>u133F6</key>
     <string>u133F_6.glif</string>
     <key>u133FA</key>
@@ -1054,5 +1100,11 @@
     <string>uni000D_.glif</string>
     <key>uni00A0</key>
     <string>uni00A_0.glif</string>
+    <key>uni2010</key>
+    <string>uni2010.glif</string>
+    <key>uni2011</key>
+    <string>uni2011.glif</string>
+    <key>uni2012</key>
+    <string>uni2012.glif</string>
   </dict>
 </plist>
