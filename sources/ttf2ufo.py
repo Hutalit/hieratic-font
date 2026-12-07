@@ -10,6 +10,10 @@ source that the repository now builds from:
 It is kept for provenance only. The UFO is the hand-edited source from now on;
 do not rerun this over it.
 
+That reference TTF has since been replaced by newer versions from the
+designer (see sources/ttfupdate.py); the one imported here is in the git
+history, at commit 3361c76.
+
 What it does:
 - copies every glyph's outline and advance (contours are reversed to the
   PostScript direction a UFO expects; fontmake reverses them back for the TTF);

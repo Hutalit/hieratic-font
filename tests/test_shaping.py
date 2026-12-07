@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Check that the built font shapes exactly like the original TTF.
 
-The repository's source was recovered from the first published TTF
-(tests/reference/HoaleCursive-Original.ttf). This test shapes the same texts
+The repository's source was recovered from the designer's TTF and is kept up
+to date with the designer's newer versions by sources/ttfupdate.py, which also replaces
+the reference (tests/reference/HoaleCursive-Original.ttf). This test shapes the
+same texts
 with HarfBuzz in both fonts and compares, glyph by glyph, the glyph name (after
 the renames in tests/reference/glyph-renames.json), the cluster, the advance
 and the offsets. Texts:
