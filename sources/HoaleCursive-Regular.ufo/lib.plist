@@ -439,7 +439,6 @@
       <string>u13171_u133CF</string>
       <string>u13171_u133ED</string>
       <string>u13171_u1340D</string>
-      <string>u13191_u130A1</string>
       <string>u13193_u130A1</string>
       <string>u13193_u130A7</string>
       <string>u13193_u1316A</string>
@@ -500,10 +499,8 @@
       <string>u132AA_u13121</string>
       <string>u132AA_u13216</string>
       <string>u132AA_u132AA</string>
-      <string>u132AA_u132AA_u13216</string>
       <string>u132AA_u133CF</string>
       <string>u132AA_u133CF_u131EF</string>
-      <string>u132AA_u133CF_u13216</string>
       <string>u132AA_u1340D</string>
       <string>u132B5_u133CF_u132AA</string>
       <string>u132F4_u13216</string>
@@ -515,11 +512,9 @@
       <string>u1337F_u1337F</string>
       <string>u1337F_u133CF</string>
       <string>u1337F_u133E5</string>
-      <string>u1339F_u13191</string>
       <string>u1339F_u133CF</string>
       <string>u133A1_u133CF</string>
       <string>u133A1_u133ED</string>
-      <string>u133BC_u1308B</string>
       <string>u133CC_u133A1</string>
       <string>u133CC_u133CF</string>
       <string>u133CC_u133DB</string>
@@ -527,7 +522,6 @@
       <string>u133CF_u130BB</string>
       <string>u133CF_u13139</string>
       <string>u133CF_u1316A</string>
-      <string>u133CF_u13191</string>
       <string>u133CF_u131F3</string>
       <string>u133CF_u13207</string>
       <string>u133CF_u13209</string>
@@ -536,7 +530,6 @@
       <string>u133CF_u13296</string>
       <string>u133CF_u1337F</string>
       <string>u133CF_u133A1</string>
-      <string>u133CF_u133BC</string>
       <string>u133CF_u133CF</string>
       <string>u133CF_u133DB</string>
       <string>u133CF_u133E4</string>
@@ -549,8 +542,6 @@
       <string>u133ED_u133CF</string>
       <string>u133ED_u133DB</string>
       <string>u1340D_u1308B</string>
-      <string>u1340D_u13191_u133CF</string>
-      <string>u1340D_u133BA</string>
       <string>u1340D_u133CF</string>
       <string>u1340D_u133CF_u130A1</string>
       <string>u1340D_u133E4</string>

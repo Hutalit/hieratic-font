@@ -67,13 +67,13 @@
       <point x="70" y="313" type="qcurve"/>
       <point x="83" y="315"/>
       <point x="88" y="315" type="qcurve" smooth="yes"/>
-      <point x="93" y="315"/>
-      <point x="111" y="315" type="qcurve" smooth="yes"/>
-      <point x="129" y="315"/>
-      <point x="151" y="315" type="qcurve" smooth="yes"/>
-      <point x="178" y="315"/>
-      <point x="204" y="315" type="qcurve" smooth="yes"/>
-      <point x="229" y="315"/>
+      <point x="94" y="315"/>
+      <point x="119" y="315" type="qcurve" smooth="yes"/>
+      <point x="144" y="315"/>
+      <point x="171" y="315" type="qcurve" smooth="yes"/>
+      <point x="194" y="315"/>
+      <point x="212" y="315" type="qcurve" smooth="yes"/>
+      <point x="230" y="315"/>
     </contour>
   </outline>
 </glyph>

@@ -5,7 +5,7 @@
 Hieratic has no Unicode code points of its own: it is written with the code points of the Egyptian Hieroglyphs block (U+13000–U+1342F), and the font gives them hieratic shapes. Type or paste ordinary hieroglyph text and it shows in hieratic.
 
 - **Signs:** 344 hieroglyphs from Gardiner's sign list (U+13000–U+1342C), drawn as hieratic.
-- **Groups:** 179 hand-drawn ligatures. Where hieratic joins two or three signs into one group, the font replaces the sequence with one joined form, through the OpenType feature `clig`. Turn `clig` off (CSS `font-feature-settings: "clig" 0`; HarfBuzz `-clig`) to see the separate signs. To keep two particular signs apart, put a ZWNJ (U+200C) between them.
+- **Groups:** 170 hand-drawn ligatures. Where hieratic joins two or three signs into one group, the font replaces the sequence with one joined form, through the OpenType feature `clig`. Turn `clig` off (CSS `font-feature-settings: "clig" 0`; HarfBuzz `-clig`) to see the separate signs. To keep two particular signs apart, put a ZWNJ (U+200C) between them.
 - **Punctuation:** `! " # % ' * + , - . / : ; = ?`, the hyphens and dashes (U+2010–U+2014) and the curly quotes, drawn with the same pen as the signs.
 - **Latin:** the rest of the Google Fonts Latin core set, taken from Noto Sans, so the font also covers transliteration notes and digits.
 
@@ -27,7 +27,7 @@ make proof   # HTML proofs in out/proof (needs diff3proof)
 
 The font was first published only as a compiled TTF. `sources/ttf2ufo.py` recovered the UFO from it once (see the script's header): every outline, advance and ligature rule is copied unchanged. Two things changed. Glyphs got valid AGL names (`u1300a` became `u1300A`, `___73` became `u1320E_u1308B`). The empty `kern` table and the empty GPOS `kern` feature were dropped. `tests/test_shaping.py` shapes about 130,000 texts with HarfBuzz in the designer's TTF (`tests/reference/HoaleCursive-Original.ttf`) and in the build, under six script and feature settings. It fails on any difference in glyph, cluster, advance or offset.
 
-The designer still sends new versions as TTFs. `sources/ttfupdate.py` brings one into the UFO (see the script's header): it adds the glyphs that are new since the reference TTF and redraws the ones whose outline or advance changed, with the same AGL names and contour direction as the first import, and leaves every other glyph as it is. Signs the repository draws as components of another sign follow that sign. Then the new TTF becomes the reference. Version 7 (December 2026) added M17A (𓇌, y), Z7 (𓏲, w) and the punctuation, redrew A55 (𓁀) and touched up 34 outlines.
+The designer still sends new versions as TTFs. `sources/ttfupdate.py` brings one into the UFO (see the script's header): it adds the glyphs that are new since the reference TTF and redraws the ones whose outline or advance changed, with the same AGL names and contour direction as the first import, and leaves every other glyph as it is. Signs the repository draws as components of another sign follow that sign. Then the new TTF becomes the reference. Version 7 (December 2026) added M17A (𓇌, y), Z7 (𓏲, w) and the punctuation, redrew A55 (𓁀) and touched up 34 outlines. Version 8 redrew F32, G43, O4, U28, V31, V33, W9, W11 and W19 and the 13 ligatures that hold them, dropped 9 ligatures (I9+D40, Q3+Q3+N35, Q3+X1+N35, V30+I9, W11+D21, X1+I9, X1+W11, Aa1+I9+X1, Aa1+W10) and touched up 15 outlines.
 
 Changes made for Google Fonts, none of them to a drawing:
 
