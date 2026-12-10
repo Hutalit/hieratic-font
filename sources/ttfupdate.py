@@ -12,6 +12,11 @@ only what changed in between:
   own name when the AGL knows it for that code point, as `exclam`, otherwise
   `u131CC`), and put in the glyph order among the code points around it;
 - a glyph whose outline or advance changed is redrawn from the TTF;
+- ligatures are matched by the signs they join, not by glyph name (the
+  designer's editor renumbers its `___12` names): a ligature the TTF no longer
+  has loses its rule in features.fea, and its glyph is deleted unless another
+  rule (the repository's own joins included) still uses it; a new ligature
+  gets a glyph named after its signs and a rule at the end of the lookup;
 - every other glyph is left alone, so the repository's own glyphs (the signs
   drawn as components of others, the Latin from Noto Sans) and its edits stay.
 Outlines are copied the way sources/ttf2ufo.py did: contours reversed to the
@@ -20,11 +25,12 @@ glyph follow it.
 
 The script stops without writing anything if a glyph it would redraw was
 edited in the UFO (it no longer matches the old TTF), if the new TTF drops a
-glyph or a code point, or if its ligatures changed: those need a person.
+code point, or if it has a new glyph that is neither encoded nor a ligature:
+those need a person.
 
-Afterwards it replaces the reference TTF with the new one and adds the new
-names to tests/reference/glyph-renames.json, so tests/test_shaping.py checks
-the build against the new TTF.
+Afterwards it replaces the reference TTF with the new one and rewrites
+tests/reference/glyph-renames.json for the new TTF's glyph names, so
+tests/test_shaping.py checks the build against the new TTF.
 """
 import json
 import shutil
@@ -65,51 +71,88 @@ def ufo_drawing(glyph):
 
 
 def ligatures(font):
+    """{sequence of code points: ligature glyph name}."""
+    reverse = {name: cp for cp, name in font.getBestCmap().items()}
     rules = {}
     for lookup in font["GSUB"].table.LookupList.Lookup:
         for sub in lookup.SubTable:
             for first, ligs in sub.ligatures.items():
                 for lig in ligs:
-                    rules.setdefault(tuple([first] + lig.Component), lig.LigGlyph)
+                    sequence = tuple(reverse[g] for g in [first] + lig.Component)
+                    rules.setdefault(sequence, lig.LigGlyph)
     return rules
+
+
+def rule(sequence, glyph_names, lig):
+    return "    sub %s by %s;" % (" ".join(glyph_names[cp] for cp in sequence), lig)
 
 
 def main(new_path):
     old, new = TTFont(REFERENCE), TTFont(new_path)
     renames = json.loads(RENAMES.read_text())
     ufo = ufoLib2.Font.open(UFO)
+    features = ufo.features.text
     old_cmap, new_cmap = old.getBestCmap(), new.getBestCmap()
+    old_ligs, new_ligs = ligatures(old), ligatures(new)
     problems = []
 
-    dropped = sorted(set(old.getGlyphOrder()) - set(new.getGlyphOrder()))
-    if dropped:
-        problems.append("glyphs dropped by the new TTF: %s" % dropped)
     for cp in sorted(old_cmap):
-        if new_cmap.get(cp) != old_cmap[cp]:
-            problems.append("U+%04X is %s in the new TTF, was %s" % (cp, new_cmap.get(cp), old_cmap[cp]))
-    if ligatures(old) != ligatures(new):
-        problems.append("the ligatures changed")
+        if cp not in new_cmap:
+            problems.append("U+%04X is gone from the new TTF" % cp)
 
-    added, redrawn = [], []
+    # Each glyph of the new TTF and its counterpart in the old one.
+    counterpart = {".notdef": ".notdef"}
+    for cp, name in new_cmap.items():
+        if cp in old_cmap:
+            counterpart[name] = old_cmap[cp]
+    for sequence, name in new_ligs.items():
+        if sequence in old_ligs:
+            counterpart.setdefault(name, old_ligs[sequence])
+    ufo_name = {cp: renames[name] for cp, name in old_cmap.items()}
+
     codepoints = {}
     for cp, name in new_cmap.items():
         codepoints.setdefault(name, []).append(cp)
+    lig_glyphs = set(new_ligs.values())
+    added, redrawn, new_names = [], [], {}
     for name in new.getGlyphOrder():
-        if name in renames:
-            if drawing(old, name) == drawing(new, name):
+        if name in counterpart:
+            old_name = counterpart[name]
+            target = renames[old_name]
+            new_names[name] = target
+            if drawing(old, old_name) == drawing(new, name):
                 continue
-            target = renames[name]
-            if ufo_drawing(ufo[target]) != drawing(old, name):
+            if ufo_drawing(ufo[target]) != drawing(old, old_name):
                 problems.append("%s was edited in the UFO; redraw it by hand" % target)
             redrawn.append((name, target))
-        else:
-            if name not in codepoints:
-                problems.append("new unencoded glyph %s" % name)
-                continue
+        elif name in codepoints:
             target = agl_name(name, min(codepoints[name]))
-            if target in ufo or target in renames.values():
+            if target in ufo:
                 problems.append("new glyph %s: the UFO already has %s" % (name, target))
             added.append((name, target))
+            new_names[name] = target
+            for cp in codepoints[name]:
+                ufo_name[cp] = target
+        elif name not in lig_glyphs:
+            problems.append("new glyph %s is neither encoded nor a ligature" % name)
+
+    # Ligatures the new TTF dropped or added, as rules of features.fea.
+    removed_rules, added_rules = [], []
+    for sequence in old_ligs:
+        if sequence not in new_ligs:
+            line = rule(sequence, ufo_name, renames[old_ligs[sequence]])
+            if line + "\n" not in features:
+                problems.append("no rule %r in features.fea" % line.strip())
+            removed_rules.append(line)
+    for sequence, name in new_ligs.items():
+        if sequence not in old_ligs:
+            if name not in new_names:
+                target = "_".join(ufo_name[cp] for cp in sequence)
+                if target in ufo:
+                    problems.append("new ligature %s: the UFO already has it" % target)
+                added.append((name, target))
+                new_names[name] = target
+            added_rules.append(rule(sequence, ufo_name, new_names[name]))
     if problems:
         print("Nothing written:\n  " + "\n  ".join(problems))
         return 1
@@ -123,24 +166,44 @@ def main(new_path):
         glyph.unicodes = sorted(codepoints.get(name, []))
         glyph_set[name].draw(ReverseContourPen(glyph.getPen()))
 
+    for line in removed_rules:
+        features = features.replace(line + "\n", "", 1)
+    end = "} hieratic_ligatures;"
+    features = features.replace(end, "".join(l + "\n" for l in added_rules) + end, 1)
+    ufo.features.text = features
+
+    # A ligature glyph no rule uses any more, and nothing draws as a
+    # component, is deleted.
+    used = set()
+    for line in features.splitlines():
+        if line.strip().startswith("sub "):
+            used.update(line.replace(";", " ").split())
+    components = {c.baseGlyph for g in ufo for c in g.components}
+    deleted = sorted(
+        {renames[old_ligs[s]] for s in old_ligs if s not in new_ligs} - used - components
+    )
+    for name in deleted:
+        del ufo[name]
+
     # New glyphs go in the glyph order before the first glyph with a higher
-    # code point.
-    order = list(ufo.glyphOrder)
-    for name, target in sorted(added, key=lambda a: min(codepoints[a[0]])):
-        cp = min(codepoints[name])
+    # code point; new ligatures go at the end.
+    order = [g for g in ufo.glyphOrder if g not in deleted]
+    for name, target in sorted(added, key=lambda a: min(codepoints.get(a[0], [1 << 21]))):
+        cp = min(codepoints.get(name, [1 << 21]))
         at = next(
             (i for i, g in enumerate(order) if g in ufo and ufo[g].unicodes and min(ufo[g].unicodes) > cp),
             len(order),
         )
         order.insert(at, target)
-        renames[name] = target
     ufo.glyphOrder = order
     ufo.save()
 
     shutil.copyfile(new_path, REFERENCE)
-    RENAMES.write_text(json.dumps(renames, indent=1, ensure_ascii=False) + "\n")
+    RENAMES.write_text(json.dumps(new_names, indent=1, ensure_ascii=False) + "\n")
     print("added %d: %s" % (len(added), " ".join(t for _, t in added)))
     print("redrawn %d: %s" % (len(redrawn), " ".join(t for _, t in redrawn)))
+    print("ligature rules removed %d, added %d" % (len(removed_rules), len(added_rules)))
+    print("glyphs deleted %d: %s" % (len(deleted), " ".join(deleted)))
     return 0
 
 
