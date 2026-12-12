@@ -1,5 +1,11 @@
 # Hoale Cursive
 
+![The opening title of the Instruction of Ptahhotep, sbꜣyt n jmy-r njwt ṯꜣty Ptḥ-ḥtp, three times: in red ink on Papyrus Prisse, in Hoale Cursive, and in Noto Sans Egyptian Hieroglyphs](documentation/sample-prisse.jpg)
+
+*The title of the Instruction of Ptahhotep, “The teaching of the mayor of the city and vizier Ptahhotep”: on Papyrus Prisse (Bibliothèque nationale de France, Égyptien 186, public domain), typed in Hoale Cursive, and in Noto Sans. Both fonts are set right to left, as the papyrus is written.*
+
+**[⬇ Download HoaleCursive-Regular.ttf](https://github.com/Hutalit/hieratic-font/releases/latest/download/HoaleCursive-Regular.ttf)** · [WOFF2 for websites](https://github.com/Hutalit/hieratic-font/releases/latest/download/HoaleCursive-Regular.woff2) · [all releases and install notes](https://github.com/Hutalit/hieratic-font/releases/latest)
+
 **Hoale Cursive** is an open-source font that draws Egyptian hieroglyphs in hieratic, the cursive hand Egyptian scribes wrote with a reed pen.
 
 Hieratic has no Unicode code points of its own: it is written with the code points of the Egyptian Hieroglyphs block (U+13000–U+1342F), and the font gives them hieratic shapes. Type or paste ordinary hieroglyph text and it shows in hieratic.
@@ -21,7 +27,7 @@ make test    # checks the shaping against the original TTF, then runs fontspecto
 make proof   # HTML proofs in out/proof (needs diff3proof)
 ```
 
-`sources/config.yaml` sets up `gftools builder`. It builds from `sources/HoaleCursive.designspace`, whose only source is `sources/HoaleCursive-Regular.ufo`, and adds the Latin glyphs from a tagged Noto Sans release, which it downloads on the first build. Built fonts are not committed. A tag (e.g. `v1.000`) makes CI attach a zip of the fonts to a release.
+`sources/config.yaml` sets up `gftools builder`. It builds from `sources/HoaleCursive.designspace`, whose only source is `sources/HoaleCursive-Regular.ufo`, and adds the Latin glyphs from a tagged Noto Sans release, which it downloads on the first build. Built fonts are not committed. A tag (e.g. `v1.000`) makes CI publish a release with the TTF, the WOFF2, a zip of both with the licence, and short install notes.
 
 ## Where the source came from
 

@@ -139,15 +139,44 @@ jobs:
         run: echo "RELEASE_ZIP_NAME=$(echo "$GITHUB_REPOSITORY" | awk -F '/' '{print $2}')-$GITHUB_REF_NAME" >> "$GITHUB_ENV"
       - name: Create release bundle
         run: mv "$ZIP_NAME" "$RELEASE_ZIP_NAME"; zip -r "$RELEASE_ZIP_NAME.zip" "$RELEASE_ZIP_NAME"
+      # The TTF and the WOFF2 are also attached on their own, under fixed
+      # names, so the README can link to
+      # releases/latest/download/HoaleCursive-Regular.ttf.
+      - name: Collect single font files
+        run: |
+          cp "$RELEASE_ZIP_NAME"/fonts/ttf/*.ttf "$RELEASE_ZIP_NAME"/fonts/webfonts/*.woff2 .
+      - name: Write release notes
+        run: |
+          {
+            echo "## Download"
+            echo
+            echo "- **HoaleCursive-Regular.ttf**: the font, for your computer and for apps."
+            echo "- **HoaleCursive-Regular.woff2**: the web font, for websites (CSS \`@font-face\`)."
+            echo "- **$RELEASE_ZIP_NAME.zip**: both, with the licence (OFL.txt)."
+            echo
+            echo "## Install"
+            echo
+            echo "- **Windows:** right-click the TTF and choose *Install* (or *Install for all users*)."
+            echo "- **macOS:** double-click the TTF and click *Install Font* in Font Book."
+            echo "- **Linux:** copy the TTF to \`~/.local/share/fonts/\` and run \`fc-cache -f\`."
+            echo "- **iPhone, iPad, Android:** use an app that installs fonts from a TTF file."
+            echo "- **Websites:** host the WOFF2 and add \`@font-face { font-family: \"Hoale Cursive\"; src: url(HoaleCursive-Regular.woff2) format(\"woff2\"); }\`."
+            echo
+            echo "Then type or paste hieroglyphs (U+13000–U+1342F) and set the font to Hoale Cursive: they show in hieratic."
+            NOTES=$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")
+            if [ -n "$NOTES" ]; then echo; echo "## Changes"; echo; echo "$NOTES"; fi
+          } > release-notes.md
       - name: Check for release
         id: create_release
         run: |
           if ! gh release view "$GITHUB_REF_NAME"; then
-          git show -s --format=%B "$GITHUB_REF_NAME" | tail -n +4 | gh release create "$GITHUB_REF_NAME" -t "$GITHUB_REF_NAME" -F -
+          gh release create "$GITHUB_REF_NAME" -t "Hoale Cursive $GITHUB_REF_NAME" -F release-notes.md
+          else
+          gh release edit "$GITHUB_REF_NAME" -F release-notes.md
           fi
       - name: Populate release
         run: |
-          gh release upload "$GITHUB_REF_NAME" "$RELEASE_ZIP_NAME.zip" --clobber
+          gh release upload "$GITHUB_REF_NAME" "$RELEASE_ZIP_NAME.zip" HoaleCursive-Regular.ttf HoaleCursive-Regular.woff2 --clobber
       - name: Set release live
         run: |
           gh release edit "$GITHUB_REF_NAME" --draft=false
