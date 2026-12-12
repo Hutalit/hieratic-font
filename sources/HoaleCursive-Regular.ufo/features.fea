@@ -143,7 +143,6 @@ lookup hieratic_ligatures {
     sub u13315 u133CC by u13315_u133CC;
     sub u13321 u1309D by u13321_u1309D;
     sub u1337F u13216 by u1337F_u13216;
-    sub u1337F u13283 by u1337F_u13283;
     sub u1337F u132AA by u1337F_u132AA;
     sub u1337F u1337F by u1337F_u1337F;
     sub u1337F u133CF by u1337F_u133CF;
@@ -171,7 +170,6 @@ lookup hieratic_ligatures {
     sub u133CF u133E4 by u133CF_u133E4;
     sub u133CF u133E5 by u133CF_u133E5;
     sub u133CF u133ED by u133CF_u133ED;
-    sub u133CF u1340E by u133CF_u1340E;
     sub u133DB u133A1 by u133DB_u133A1;
     sub u133E0 u13216 by u133E0_u13216;
     sub u133ED u1316A by u133ED_u1316A;
@@ -183,6 +181,7 @@ lookup hieratic_ligatures {
     sub u1340D u133E4 by u1340D_u133E4;
     sub u1340D u133ED by u1340D_u133ED;
     sub u1341B u133E4 by u1341B_u133E4;
+    sub u13193 u133CF u131FE by u13193_u133CF_u131FE;
 } hieratic_ligatures;
 
 feature clig {

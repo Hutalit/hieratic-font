@@ -149,6 +149,7 @@
       <string>u13137</string>
       <string>u13139</string>
       <string>u1313F</string>
+      <string>u13143</string>
       <string>u13146</string>
       <string>u1314C</string>
       <string>u13150</string>
@@ -158,6 +159,7 @@
       <string>u1315B</string>
       <string>u1315C</string>
       <string>u1315D</string>
+      <string>u1315F</string>
       <string>u13160</string>
       <string>u13161</string>
       <string>u13164</string>
@@ -530,7 +532,6 @@
       <string>u13315_u133CC</string>
       <string>u13321_u1309D</string>
       <string>u1337F_u13216</string>
-      <string>u1337F_u13283</string>
       <string>u1337F_u132AA</string>
       <string>u1337F_u1337F</string>
       <string>u1337F_u133CF</string>
@@ -558,7 +559,6 @@
       <string>u133CF_u133E4</string>
       <string>u133CF_u133E5</string>
       <string>u133CF_u133ED</string>
-      <string>u133CF_u1340E</string>
       <string>u133DB_u133A1</string>
       <string>u133E0_u13216</string>
       <string>u133ED_u1316A</string>
@@ -570,6 +570,7 @@
       <string>u1340D_u133E4</string>
       <string>u1340D_u133ED</string>
       <string>u1341B_u133E4</string>
+      <string>u13193_u133CF_u131FE</string>
     </array>
     <key>public.openTypeMeta</key>
     <dict>
