@@ -3,8 +3,6 @@
   <advance width="947"/>
   <outline>
     <contour>
-      <point x="354" y="644" type="qcurve" smooth="yes"/>
-      <point x="418" y="645"/>
       <point x="482" y="639" type="qcurve" smooth="yes"/>
       <point x="547" y="633"/>
       <point x="609" y="619" type="qcurve" smooth="yes"/>
@@ -18,8 +16,7 @@
       <point x="730" y="576" type="qcurve" smooth="yes"/>
       <point x="731" y="575"/>
       <point x="736" y="567" type="qcurve"/>
-      <point x="740" y="559"/>
-      <point x="742" y="560" type="qcurve"/>
+      <point x="742" y="560" type="line"/>
       <point x="718" y="549"/>
       <point x="689" y="530" type="qcurve" smooth="yes"/>
       <point x="660" y="510"/>
@@ -112,10 +109,11 @@
       <point x="132" y="592" type="qcurve"/>
       <point x="181" y="624"/>
       <point x="297" y="644"/>
+      <point x="354" y="644" type="qcurve" smooth="yes"/>
+      <point x="418" y="645"/>
     </contour>
     <contour>
-      <point x="521" y="27" type="qcurve" smooth="yes"/>
-      <point x="560" y="23"/>
+      <point x="601" y="20" type="qcurve" smooth="yes"/>
       <point x="642" y="17"/>
       <point x="682" y="15" type="qcurve" smooth="yes"/>
       <point x="775" y="9"/>
@@ -217,6 +215,8 @@
       <point x="310" y="43" type="qcurve"/>
       <point x="333" y="42"/>
       <point x="449" y="32"/>
+      <point x="521" y="27" type="qcurve" smooth="yes"/>
+      <point x="560" y="23"/>
     </contour>
   </outline>
 </glyph>

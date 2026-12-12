@@ -36,6 +36,7 @@ import sys
 from pathlib import Path
 
 import pathops
+from fontTools.misc.bezierTools import segmentSegmentIntersections
 from fontTools.pens.basePen import decomposeQuadraticSegment
 from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
 
@@ -51,9 +52,11 @@ SEMI_MIN_LENGTH = 100
 # A contour enclosing less than this (square units) is a sliver left by the
 # editor, and is dropped.
 SLIVER_AREA = 10
-# A curve whose one handle is this close to an end is made a line, when that
-# is what it takes to get rid of an overlap.
+# A curve whose handle is this close to a sharp point, and turns back at it
+# (the cosine of the turn below CUSP_COS), loops over the curve on the other
+# side: it is made a line.
 CUSP_HANDLE = 3
+CUSP_COS = -0.9
 
 
 def contours(value):
@@ -129,6 +132,8 @@ def defects(value):
         value, pathops.FillType.EVEN_ODD
     ):
         found.add("overlaps")
+    if any(_contour_loops(c)[2] for c in contours(value)):
+        found.add("a loop at a sharp point")
     return sorted(found)
 
 
@@ -261,21 +266,80 @@ def _drop_slivers(value):
     return out
 
 
+def _back(a, b, c):
+    """True if the turn a -> b -> c goes almost straight back."""
+    u = (b[0] - a[0], b[1] - a[1])
+    v = (c[0] - b[0], c[1] - b[1])
+    nu, nv = (u[0] ** 2 + u[1] ** 2) ** 0.5, (v[0] ** 2 + v[1] ** 2) ** 0.5
+    return nu > 0 and nv > 0 and (u[0] * v[0] + u[1] * v[1]) / (nu * nv) < CUSP_COS
+
+
+def _short(a, b):
+    return 0 < max(abs(a[0] - b[0]), abs(a[1] - b[1])) <= CUSP_HANDLE
+
+
+def _loop_cusps(start, segs):
+    """Indexes of the curves in an explicit contour (see _explicit) with a
+    handle within CUSP_HANDLE units of a sharp point, pointing back along the
+    curve on the other side: the two curves cross in a loop too small to see."""
+    found = set()
+    n = len(segs)
+    ends = [start] + [seg[-1] for seg in segs[:-1]]  # where each segment starts
+    for k, seg in enumerate(segs):
+        if seg[0] != "q":
+            continue
+        a, off, b = ends[k], seg[1], seg[2]
+        before = segs[k - 1]
+        into_a = before[1] if before[0] == "q" else ends[k - 1]
+        after = segs[(k + 1) % n]
+        out_b = after[1]
+        if _short(a, off) and _back(into_a, a, off) and _cross(
+            _piece(ends[k - 1], before), (a, off, b)
+        ):
+            found.add(k)
+        if _short(off, b) and _back(off, b, out_b) and _cross(
+            (a, off, b), _piece(b, after)
+        ):
+            found.add(k)
+    return found
+
+
+def _piece(begin, seg):
+    return (begin, seg[1], seg[2]) if seg[0] == "q" else (begin, seg[1])
+
+
+def _cross(s1, s2):
+    """True if two segments meeting end to start also cross each other."""
+    joint = s1[-1]
+    for x in segmentSegmentIntersections(s1, s2):
+        away = max(abs(x.pt[0] - joint[0]), abs(x.pt[1] - joint[1]))
+        if 0 <= x.t1 <= 1 and 0 <= x.t2 <= 1 and away > 1e-3:
+            return True
+    return False
+
+
+def _contour_loops(contour):
+    if any(op == "qCurveTo" and pts[-1] is None for op, pts in contour):
+        return None, None, set()
+    start, segs = _explicit(contour)
+    return start, segs, _loop_cusps(start, segs) if len(segs) > 1 else set()
+
+
 def _flatten_cusps(value):
-    """Make a curve straight when its one handle is within CUSP_HANDLE units
-    of an end: at a sharp point such a handle turns back on the curve before
-    it and makes a loop too small to see."""
+    """Make those curves straight lines."""
     out = []
-    last = None
-    for op, pts in value:
-        if op == "qCurveTo" and len(pts) == 2 and last is not None:
-            off, end = pts
-            near = lambda p: abs(p[0] - off[0]) <= CUSP_HANDLE and abs(p[1] - off[1]) <= CUSP_HANDLE
-            if near(last) or near(end):
-                op, pts = "lineTo", (end,)
-        if pts and pts[-1] is not None:
-            last = pts[-1]
-        out.append((op, pts))
+    for contour in contours(value):
+        start, segs, loops = _contour_loops(contour)
+        if not loops:
+            out += contour
+            continue
+        out.append(("moveTo", (_r(start),)))
+        for k, seg in enumerate(segs):
+            if seg[0] == "l" or k in loops:
+                out.append(("lineTo", (_r(seg[-1]),)))
+            else:
+                out.append(("qCurveTo", (_r(seg[1]), _r(seg[2]))))
+        out.append(("closePath", ()))
     return out
 
 
@@ -293,11 +357,7 @@ def clean(value):
     """The drawing with the fontspector defects removed, as far as it goes."""
     value = _drop_degenerate(value)
     for _ in range(10):
-        value = _tidy(_union(_straighten(value)))
-        if passes(value):
-            return value
-    for _ in range(10):
-        value = _tidy(_union(_flatten_cusps(value)))
+        value = _tidy(_union(_flatten_cusps(_straighten(value))))
         if passes(value):
             break
     return value
