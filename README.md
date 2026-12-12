@@ -2,7 +2,7 @@
 
 ![The opening title of the Instruction of Ptahhotep, sbꜣyt nt jmj-rꜣ njwt ṯꜣtj Ptḥ-ḥtp, three times: in red ink on Papyrus Prisse, in Hoale Cursive, and in Noto Sans Egyptian Hieroglyphs](documentation/sample-prisse.jpg)
 
-*The red title at the start of the Instruction of Ptahhotep, Papyrus Prisse page 4, line 1: *sbꜣyt nt jmj-rꜣ njwt ṯꜣtj Ptḥ-ḥtp*, “The teaching of the mayor of the city and vizier Ptahhotep”. On the papyrus (Bibliothèque nationale de France, Égyptien 186, public domain), typed in Hoale Cursive, and in Noto Sans. The signs typed are those of Žába’s transcription (Z. Žába, *Les Maximes de Ptahhotep*, 1956, as encoded in [M.-J. Nederhof’s corpus](https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/)): 𓇼𓄿𓇋𓇋𓏏𓏛 𓈖𓏏 𓅓𓂋 𓊖𓏏𓏤 𓅷𓏏𓏤 𓊪𓏏𓎛𓊵𓏏𓊪𓀻. The papyrus is written right to left; both fonts are drawn left to right, so their lines here are mirrored, which turns every sign and reverses the order. To write mirrored, right-to-left hieratic yourself, use the [Bastet hieratic keyboard](https://bastet-app.com/keyboard#hieratic) and choose **Right to left** before you download the picture.*
+*Papyrus Prisse 4,1 (BnF, after Žába), mirrored right to left. Write it yourself with the [hieratic keyboard](https://bastet-app.com/keyboard#hieratic).*
 
 [![The Bastet hieratic keyboard with the same title typed in Hoale Cursive and its right-to-left picture](documentation/keyboard-hieratic.png)](https://bastet-app.com/keyboard#hieratic)
 
