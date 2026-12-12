@@ -24,13 +24,18 @@ PostScript direction a UFO expects. Glyphs drawn as components of a redrawn
 glyph follow it.
 
 The script stops without writing anything if a glyph it would redraw was
-edited in the UFO (it no longer matches the old TTF), if the new TTF drops a
+edited in the UFO (it no longer matches the old TTF, and is not one that
+sources/cleanoutlines.py cleaned from it), if the new TTF drops a
 code point, or if it has a new glyph that is neither encoded nor a ligature:
 those need a person.
 
 Afterwards it replaces the reference TTF with the new one and rewrites
 tests/reference/glyph-renames.json for the new TTF's glyph names, so
 tests/test_shaping.py checks the build against the new TTF.
+
+A redrawn glyph comes in as the designer drew it, so it leaves
+sources/cleaned-glyphs.json: build, then run sources/cleanoutlines.py again
+to clean what fontspector would warn about in the new glyphs.
 """
 import json
 import shutil
@@ -42,6 +47,9 @@ from fontTools.agl import toUnicode
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.reverseContourPen import ReverseContourPen
 from fontTools.ttLib import TTFont
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cleanoutlines  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 UFO = ROOT / "sources/HoaleCursive-Regular.ufo"
@@ -70,6 +78,18 @@ def ufo_drawing(glyph):
     return glyph.width, pen.value
 
 
+def cleaned_from(record, glyph, old_drawing):
+    """True if the UFO glyph is sources/cleanoutlines.py's cleaning of the
+    old TTF's drawing, untouched since."""
+    width, value = old_drawing
+    return (
+        record is not None
+        and glyph.width == width
+        and record["from"] == cleanoutlines.digest(value)
+        and record["to"] == cleanoutlines.digest(ufo_drawing(glyph)[1])
+    )
+
+
 def ligatures(font):
     """{sequence of code points: ligature glyph name}."""
     reverse = {name: cp for cp, name in font.getBestCmap().items()}
@@ -94,6 +114,7 @@ def main(new_path):
     features = ufo.features.text
     old_cmap, new_cmap = old.getBestCmap(), new.getBestCmap()
     old_ligs, new_ligs = ligatures(old), ligatures(new)
+    cleaned = json.loads(cleanoutlines.CLEANED.read_text()) if cleanoutlines.CLEANED.exists() else {}
     problems = []
 
     for cp in sorted(old_cmap):
@@ -122,7 +143,9 @@ def main(new_path):
             new_names[name] = target
             if drawing(old, old_name) == drawing(new, name):
                 continue
-            if ufo_drawing(ufo[target]) != drawing(old, old_name):
+            if ufo_drawing(ufo[target]) != drawing(old, old_name) and not cleaned_from(
+                cleaned.get(target), ufo[target], drawing(old, old_name)
+            ):
                 problems.append("%s was edited in the UFO; redraw it by hand" % target)
             redrawn.append((name, target))
         elif name in codepoints:
@@ -197,6 +220,10 @@ def main(new_path):
         order.insert(at, target)
     ufo.glyphOrder = order
     ufo.save()
+
+    for name in [t for _, t in redrawn] + deleted:
+        cleaned.pop(name, None)
+    cleanoutlines.CLEANED.write_text(json.dumps(dict(sorted(cleaned.items())), indent=1) + "\n")
 
     shutil.copyfile(new_path, REFERENCE)
     RENAMES.write_text(json.dumps(new_names, indent=1, ensure_ascii=False) + "\n")

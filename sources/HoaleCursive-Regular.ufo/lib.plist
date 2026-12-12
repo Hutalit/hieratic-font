@@ -2,6 +2,29 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
   <dict>
+    <key>com.github.googlei18n.ufo2ft.filters</key>
+    <array>
+      <dict>
+        <key>include</key>
+        <array>
+          <string>Aogonek</string>
+          <string>Aring</string>
+          <string>Ccedilla</string>
+          <string>Eogonek</string>
+          <string>Iogonek</string>
+          <string>Scedilla</string>
+          <string>aogonek</string>
+          <string>ccedilla</string>
+          <string>iogonek</string>
+          <string>scedilla</string>
+          <string>uogonek</string>
+        </array>
+        <key>name</key>
+        <string>decomposeComponents</string>
+        <key>pre</key>
+        <true/>
+      </dict>
+    </array>
     <key>public.glyphOrder</key>
     <array>
       <string>.notdef</string>
