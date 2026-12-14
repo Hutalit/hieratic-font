@@ -2,7 +2,7 @@
 
 ![The opening title of the Instruction of Ptahhotep, sbꜣyt nt jmj-rꜣ njwt ṯꜣtj Ptḥ-ḥtp, three times: in red ink on Papyrus Prisse, in Hoale Egyptian Hieratic, and in Noto Sans Egyptian Hieroglyphs](documentation/sample-prisse.jpg)
 
-*Papyrus Prisse 4,1 (BnF, after Žába), mirrored right to left. Write it yourself with the [hieratic keyboard](https://bastet-app.com/keyboard#hieratic).*
+*Papyrus Prisse 4,1 (BnF, after Žába), which reads right to left; the font lines below it are set left to right. Write it yourself with the [hieratic keyboard](https://bastet-app.com/keyboard#hieratic).*
 
 [![The Bastet hieratic keyboard with the same title typed in Hoale Egyptian Hieratic and its right-to-left picture](documentation/keyboard-hieratic.png)](https://bastet-app.com/keyboard#hieratic)
 
