@@ -182,13 +182,13 @@
       <point x="107" y="-4" type="qcurve" smooth="yes"/>
       <point x="109" y="1"/>
       <point x="115" y="1" type="qcurve" smooth="yes"/>
-      <point x="143" y="1"/>
-      <point x="192" y="1" type="qcurve" smooth="yes"/>
-      <point x="241" y="1"/>
-      <point x="290" y="1" type="qcurve" smooth="yes"/>
-      <point x="316" y="1"/>
-      <point x="340" y="1" type="qcurve" smooth="yes"/>
-      <point x="364" y="1"/>
+      <point x="130" y="1"/>
+      <point x="152" y="1" type="qcurve" smooth="yes"/>
+      <point x="174" y="1"/>
+      <point x="199" y="1" type="qcurve" smooth="yes"/>
+      <point x="246" y="1"/>
+      <point x="297" y="1" type="qcurve" smooth="yes"/>
+      <point x="348" y="1"/>
       <point x="382" y="1" type="qcurve" smooth="yes"/>
       <point x="387" y="1"/>
       <point x="392" y="1" type="qcurve" smooth="yes"/>

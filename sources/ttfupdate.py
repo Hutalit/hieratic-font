@@ -142,6 +142,9 @@ def main(new_path, keep_dropped=False):
         codepoints.setdefault(name, []).append(cp)
     lig_glyphs = set(new_ligs.values())
     dropped_lig_glyphs = {g for s, g in old_ligs.items() if s not in new_ligs}
+    # Glyphs of the old TTF that are neither encoded nor a ligature there:
+    # leftovers of ligatures that an earlier TTF dropped (version 11's Z2).
+    old_leftovers = set(old.getGlyphOrder()) - set(old_cmap.values()) - set(old_ligs.values())
     added, redrawn, new_names = [], [], {}
     for name in new.getGlyphOrder():
         if name in counterpart:
@@ -165,6 +168,12 @@ def main(new_path, keep_dropped=False):
                 ufo_name[cp] = target
         elif keep_dropped and name in dropped_lig_glyphs:
             continue  # left over in the TTF from a ligature it dropped; the UFO keeps its own
+        elif (
+            keep_dropped
+            and name in old_leftovers
+            and drawing(old, name) == drawing(new, name)
+        ):
+            continue  # still left over from a ligature an earlier TTF dropped, unchanged
         elif name not in lig_glyphs:
             problems.append("new glyph %s is neither encoded nor a ligature" % name)
 
