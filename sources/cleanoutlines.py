@@ -41,8 +41,8 @@ from fontTools.pens.basePen import decomposeQuadraticSegment
 from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
 
 ROOT = Path(__file__).resolve().parent.parent
-UFO = ROOT / "sources/HoaleCursive-Regular.ufo"
-BUILT = ROOT / "fonts/ttf/HoaleCursive-Regular.ttf"
+UFO = ROOT / "sources/HoaleEgyptianHieratic-Regular.ufo"
+BUILT = ROOT / "fonts/ttf/HoaleEgyptianHieratic-Regular.ttf"
 CLEANED = ROOT / "sources/cleaned-glyphs.json"
 
 # outline_semi_vertical: a line this many units or fewer off straight, and at

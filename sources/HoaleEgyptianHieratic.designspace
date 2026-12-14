@@ -4,12 +4,12 @@
     <axis tag="wght" name="Weight" minimum="400" maximum="400" default="400"/>
   </axes>
   <sources>
-    <source filename="HoaleCursive-Regular.ufo" name="Hoale Cursive Regular" familyname="Hoale Cursive" stylename="Regular">
+    <source filename="HoaleEgyptianHieratic-Regular.ufo" name="Hoale Egyptian Hieratic Regular" familyname="Hoale Egyptian Hieratic" stylename="Regular">
       <location><dimension name="Weight" xvalue="400"/></location>
     </source>
   </sources>
   <instances>
-    <instance name="Hoale Cursive Regular" familyname="Hoale Cursive" stylename="Regular" filename="instance_ufos/HoaleCursive-Regular.ufo" stylemapfamilyname="Hoale Cursive" stylemapstylename="regular">
+    <instance name="Hoale Egyptian Hieratic Regular" familyname="Hoale Egyptian Hieratic" stylename="Regular" filename="instance_ufos/HoaleEgyptianHieratic-Regular.ufo" stylemapfamilyname="Hoale Egyptian Hieratic" stylemapstylename="regular">
       <location><dimension name="Weight" xvalue="400"/></location>
     </instance>
   </instances>

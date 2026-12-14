@@ -4,7 +4,7 @@
     python3 sources/stacking.py
 
 Reads sources/stacking.txt (the half-block and partner signs) and rewrites,
-in sources/HoaleCursive-Regular.ufo:
+in sources/HoaleEgyptianHieratic-Regular.ufo:
 
 - the stack glyphs: for each listed sign and each size it is stacked at, a
   glyph `u13216.st100` (`.st90`, `.st80`, ...), the sign moved so that its
@@ -48,7 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cleanoutlines  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-UFO = ROOT / "sources/HoaleCursive-Regular.ufo"
+UFO = ROOT / "sources/HoaleEgyptianHieratic-Regular.ufo"
 LIST = ROOT / "sources/stacking.txt"
 
 GAP = 30  # between the two signs of a block

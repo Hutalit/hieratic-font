@@ -58,7 +58,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cleanoutlines  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-UFO = ROOT / "sources/HoaleCursive-Regular.ufo"
+UFO = ROOT / "sources/HoaleEgyptianHieratic-Regular.ufo"
 REFERENCE = ROOT / "tests/reference/HoaleCursive-Original.ttf"
 RENAMES = ROOT / "tests/reference/glyph-renames.json"
 

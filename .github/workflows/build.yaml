@@ -141,7 +141,7 @@ jobs:
         run: mv "$ZIP_NAME" "$RELEASE_ZIP_NAME"; zip -r "$RELEASE_ZIP_NAME.zip" "$RELEASE_ZIP_NAME"
       # The TTF and the WOFF2 are also attached on their own, under fixed
       # names, so the README can link to
-      # releases/latest/download/HoaleCursive-Regular.ttf.
+      # releases/latest/download/HoaleEgyptianHieratic-Regular.ttf.
       - name: Collect single font files
         run: |
           cp "$RELEASE_ZIP_NAME"/fonts/ttf/*.ttf "$RELEASE_ZIP_NAME"/fonts/webfonts/*.woff2 .
@@ -150,8 +150,8 @@ jobs:
           {
             echo "## Download"
             echo
-            echo "- **HoaleCursive-Regular.ttf**: the font, for your computer and for apps."
-            echo "- **HoaleCursive-Regular.woff2**: the web font, for websites (CSS \`@font-face\`)."
+            echo "- **HoaleEgyptianHieratic-Regular.ttf**: the font, for your computer and for apps."
+            echo "- **HoaleEgyptianHieratic-Regular.woff2**: the web font, for websites (CSS \`@font-face\`)."
             echo "- **$RELEASE_ZIP_NAME.zip**: both, with the licence (OFL.txt)."
             echo
             echo "## Install"
@@ -160,9 +160,9 @@ jobs:
             echo "- **macOS:** double-click the TTF and click *Install Font* in Font Book."
             echo "- **Linux:** copy the TTF to \`~/.local/share/fonts/\` and run \`fc-cache -f\`."
             echo "- **iPhone, iPad, Android:** use an app that installs fonts from a TTF file."
-            echo "- **Websites:** host the WOFF2 and add \`@font-face { font-family: \"Hoale Cursive\"; src: url(HoaleCursive-Regular.woff2) format(\"woff2\"); }\`."
+            echo "- **Websites:** host the WOFF2 and add \`@font-face { font-family: \"Hoale Egyptian Hieratic\"; src: url(HoaleEgyptianHieratic-Regular.woff2) format(\"woff2\"); }\`."
             echo
-            echo "Then type or paste hieroglyphs (U+13000–U+1342F) and set the font to Hoale Cursive: they show in hieratic."
+            echo "Then type or paste hieroglyphs (U+13000–U+1342F) and set the font to Hoale Egyptian Hieratic: they show in hieratic."
             NOTES=$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")
             if [ -n "$NOTES" ]; then echo; echo "## Changes"; echo; echo "$NOTES"; fi
           } > release-notes.md
@@ -170,13 +170,13 @@ jobs:
         id: create_release
         run: |
           if ! gh release view "$GITHUB_REF_NAME"; then
-          gh release create "$GITHUB_REF_NAME" -t "Hoale Cursive $GITHUB_REF_NAME" -F release-notes.md
+          gh release create "$GITHUB_REF_NAME" -t "Hoale Egyptian Hieratic $GITHUB_REF_NAME" -F release-notes.md
           else
           gh release edit "$GITHUB_REF_NAME" -F release-notes.md
           fi
       - name: Populate release
         run: |
-          gh release upload "$GITHUB_REF_NAME" "$RELEASE_ZIP_NAME.zip" HoaleCursive-Regular.ttf HoaleCursive-Regular.woff2 --clobber
+          gh release upload "$GITHUB_REF_NAME" "$RELEASE_ZIP_NAME.zip" HoaleEgyptianHieratic-Regular.ttf HoaleEgyptianHieratic-Regular.woff2 --clobber
       - name: Set release live
         run: |
           gh release edit "$GITHUB_REF_NAME" --draft=false

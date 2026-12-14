@@ -34,7 +34,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIGINAL = ROOT / "tests/reference/HoaleCursive-Original.ttf"
-BUILT = ROOT / "fonts/ttf/HoaleCursive-Regular.ttf"
+BUILT = ROOT / "fonts/ttf/HoaleEgyptianHieratic-Regular.ttf"
 RENAMES = ROOT / "tests/reference/glyph-renames.json"
 
 

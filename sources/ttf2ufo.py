@@ -5,7 +5,7 @@ The font was first published only as a compiled TTF. This script recovers the
 source that the repository now builds from:
 
     python3 sources/ttf2ufo.py tests/reference/HoaleCursive-Original.ttf \
-        sources/HoaleCursive-Regular.ufo
+        sources/HoaleEgyptianHieratic-Regular.ufo
 
 It is kept for provenance only. The UFO is the hand-edited source from now on;
 do not rerun this over it.
@@ -105,9 +105,9 @@ def main(ttf_path, ufo_path):
 
     head, hhea, os2, post = font["head"], font["hhea"], font["OS/2"], font["post"]
     info = ufo.info
-    info.familyName = "Hoale Cursive"
+    info.familyName = "Hoale Egyptian Hieratic"
     info.styleName = "Regular"
-    info.styleMapFamilyName = "Hoale Cursive"
+    info.styleMapFamilyName = "Hoale Egyptian Hieratic"
     info.styleMapStyleName = "regular"
     info.versionMajor = 1
     info.versionMinor = 0

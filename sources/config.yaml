@@ -1,14 +1,14 @@
 # Build configuration for gftools-builder (`gftools builder <this file>`).
 # See https://github.com/googlefonts/gftools/tree/main/Lib/gftools/builder
 #
-# The only hand-edited source is HoaleCursive-Regular.ufo. It was recovered
+# The only hand-edited source is HoaleEgyptianHieratic-Regular.ufo. It was recovered
 # from the first published TTF (tests/reference/HoaleCursive-Original.ttf)
 # by sources/ttf2ufo.py.
 sources:
-  - HoaleCursive.designspace
-familyName: "Hoale Cursive"
+  - HoaleEgyptianHieratic.designspace
+familyName: "Hoale Egyptian Hieratic"
 
-# Hoale Cursive is a single static TTF, unhinted.
+# Hoale Egyptian Hieratic is a single static TTF, unhinted.
 buildVariable: false
 buildOTF: false
 buildWebfont: true
@@ -24,14 +24,31 @@ includeSubsets:
       path: sources/NotoSans.glyphspackage
     name: GF_Latin_Core
   # The dotted circle, which shaping engines show under a combining mark
-  # that has no base letter.
+  # that has no base letter; the line and paragraph separators and the
+  # Indian rupee sign, which the Google Fonts checks ask every font for; and
+  # the dotless i with ogonek, so the ccmp rule taken from Noto Sans drops
+  # the dot of i with ogonek under an accent above (fontspector soft_dotted).
   - from:
       repo: notofonts/latin-greek-cyrillic@NotoSans-v2.015
       path: sources/NotoSans.glyphspackage
     ranges:
       - start: 0x25CC
         end: 0x25CC
+      - start: 0x2028
+        end: 0x2029
+      - start: 0x20B9
+        end: 0x20B9
+    glyphNames:
+      - iogonekdotless
 
 # The outlines are TrueType quadratic curves; only skia-pathops removes
 # overlaps on those without converting them to cubic first.
 extraFontmakeArgs: "--overlaps-backend pathops"
+
+# A STAT table for the one static style (Weight Regular, Italic Roman, both
+# elidable), which fontspector asks static fonts for (opentype/STAT/ital_axis).
+# The builder only makes STAT for variable fonts.
+postCompile:
+  - operation: exec
+    exe: python3 addstat.py
+    args: $in $out
