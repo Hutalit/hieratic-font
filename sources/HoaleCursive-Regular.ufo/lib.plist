@@ -66,6 +66,7 @@
       <string>u1300E</string>
       <string>u1300F</string>
       <string>u13010</string>
+      <string>u13011</string>
       <string>u13013</string>
       <string>u13014</string>
       <string>u13017</string>
@@ -206,6 +207,7 @@
       <string>u131C4</string>
       <string>u131C5</string>
       <string>u131C7</string>
+      <string>u131C9</string>
       <string>u131CB</string>
       <string>u131CC</string>
       <string>u131CE</string>
@@ -337,8 +339,14 @@
       <string>u13345</string>
       <string>u13349</string>
       <string>u1334B</string>
+      <string>u1334C</string>
       <string>u1334D</string>
+      <string>u1334E</string>
+      <string>u1334F</string>
+      <string>u13350</string>
       <string>u13351</string>
+      <string>u13352</string>
+      <string>u13353</string>
       <string>u13358</string>
       <string>u1335B</string>
       <string>u13362</string>
@@ -372,13 +380,19 @@
       <string>u133A1</string>
       <string>u133A4</string>
       <string>u133AF</string>
+      <string>u133B0</string>
       <string>u133B1</string>
+      <string>u133B2</string>
       <string>u133B8</string>
       <string>u133BA</string>
       <string>u133BC</string>
       <string>u133BF</string>
       <string>u133C1</string>
+      <string>u133C2</string>
       <string>u133C3</string>
+      <string>u133C4</string>
+      <string>u133C5</string>
+      <string>u133C6</string>
       <string>u133C7</string>
       <string>u133CA</string>
       <string>u133CC</string>
@@ -391,11 +405,18 @@
       <string>u133E4</string>
       <string>u133E5</string>
       <string>u133EA</string>
+      <string>u133EB</string>
+      <string>u133EC</string>
       <string>u133ED</string>
+      <string>u133EE</string>
       <string>u133EF</string>
+      <string>u133F0</string>
+      <string>u133F1</string>
       <string>u133F2</string>
       <string>u133F4</string>
+      <string>u133F5</string>
       <string>u133F6</string>
+      <string>u133F9</string>
       <string>u133FA</string>
       <string>u133FB</string>
       <string>u133FC</string>
@@ -405,13 +426,28 @@
       <string>u13400</string>
       <string>u13401</string>
       <string>u13402</string>
+      <string>u13403</string>
+      <string>u13404</string>
+      <string>u13405</string>
+      <string>u13406</string>
+      <string>u13407</string>
+      <string>u13408</string>
+      <string>u13409</string>
+      <string>u1340A</string>
+      <string>u1340B</string>
+      <string>u1340C</string>
       <string>u1340D</string>
       <string>u1340E</string>
       <string>u1341B</string>
+      <string>u1341C</string>
+      <string>u1341D</string>
+      <string>u1341E</string>
+      <string>u1341F</string>
       <string>u13420</string>
       <string>u13422</string>
       <string>u13423</string>
       <string>u13429</string>
+      <string>u1342A</string>
       <string>u1342B</string>
       <string>u1342C</string>
       <string>u13079_u133CF</string>
@@ -584,6 +620,7 @@
       <string>u1341B_u133E4</string>
       <string>u13193_u133CF_u131FE</string>
       <string>u13216_u1339B_u131F3_u1339B</string>
+      <string>u1342D</string>
     </array>
     <key>public.openTypeMeta</key>
     <dict>
