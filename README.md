@@ -20,6 +20,11 @@ Hieratic has no Unicode code points of its own: it is written with the code poin
 
 The font is a single static TTF, unhinted. It has no glyphs for the Unicode hieroglyph format controls (U+13430–U+13455), so it does not stack signs into quadrats.
 
+## Philosophy
+
+Hoale Cursive is a book hand: the even, careful hieratic of literary and religious manuscripts, not the hurried hand of letters and accounts.
+Its forms stay between the 9th Dynasty and the 20th Dynasty, and reach past the 20th only when necessary.
+
 ## Building
 
 This repository follows the [Google Fonts project template](https://github.com/googlefonts/googlefonts-project-template), so the font builds with Google's own tools and can later be submitted to Google Fonts. GitHub Actions builds and tests it on every push. To build it on your own computer:
