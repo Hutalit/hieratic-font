@@ -691,6 +691,8 @@
       <string>u133B2.st100</string>
       <string>u133BA.st100</string>
       <string>u133BC.st100</string>
+      <string>u133BD.st100</string>
+      <string>u133BE.st100</string>
       <string>u133CC.st100</string>
       <string>u133CF.st100</string>
       <string>u133E0.st100</string>
@@ -765,6 +767,8 @@
       <string>u133B2.st90</string>
       <string>u133BA.st90</string>
       <string>u133BC.st90</string>
+      <string>u133BD.st90</string>
+      <string>u133BE.st90</string>
       <string>u133CC.st90</string>
       <string>u133CF.st90</string>
       <string>u133E0.st90</string>
@@ -829,6 +833,8 @@
       <string>u133B2.st80</string>
       <string>u133BA.st80</string>
       <string>u133BC.st80</string>
+      <string>u133BD.st80</string>
+      <string>u133BE.st80</string>
       <string>u133CC.st80</string>
       <string>u133E0.st80</string>
       <string>u1340D.st80</string>
@@ -848,6 +854,8 @@
       <string>u13343.st70</string>
       <string>u13349.st70</string>
       <string>u133BC.st70</string>
+      <string>u133BD.st70</string>
+      <string>u133BE.st70</string>
     </array>
     <key>public.openTypeMeta</key>
     <dict>
