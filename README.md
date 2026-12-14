@@ -23,7 +23,7 @@ The font is a single static TTF, unhinted. It has no glyphs for the Unicode hier
 ## Philosophy
 
 Hoale Egyptian Hieratic is a book hand: the even, careful hieratic of literary and religious manuscripts, not the hurried hand of letters and accounts.
-Its forms stay between the 9th Dynasty and the 20th Dynasty, and reach past the 20th only when necessary.
+Its forms come mainly from the 9th to the 20th Dynasty, and reach past the 20th only when necessary.
 
 ## Credits
 
