@@ -62,5 +62,5 @@ The Latin glyphs come from [Noto Sans](https://github.com/notofonts/latin-greek-
 
 - `sources/` – the UFO source, the designspace, the builder configuration, the one-off importer and the updater for new TTFs.
 - `tests/` – the shaping test and the original TTF it compares against, and the stacking test.
-- `documentation/` – the Google Fonts description.
+- `documentation/` – the Google Fonts description, and `documentation/article/` the Google Fonts article with its images.
 - `scripts/`, `Makefile`, `.github/`, `requirements.txt` – from the Google Fonts project template (`.templaterc.json`).
