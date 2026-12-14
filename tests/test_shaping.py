@@ -16,7 +16,8 @@ and the offsets. Texts:
 - random runs of the ligature signs and of all mapped characters;
 each under HarfBuzz's own script guess and forced to Egyptian Hieroglyphs,
 Latin and the default script, left to right and right to left, and with the
-`clig` feature switched off.
+`clig` feature switched off; always with `calt` (the repository's two-sign
+stacking) switched off.
 
 When the font is redesigned on purpose, this test is expected to fail; update
 the reference TTF together with that change.
@@ -95,6 +96,9 @@ def main(built=BUILT):
     original = TTFont(ORIGINAL)
     renames = json.loads(RENAMES.read_text())
     old, new = Shaper(ORIGINAL), Shaper(built)
+    # Two-sign stacking (feature calt, sources/stacking.py) is the
+    # repository's own and is checked by tests/test_stacking.py; it is off
+    # here, where the font is compared with the designer's.
     settings = [
         {},
         {"script": "Egyp"},
@@ -103,6 +107,8 @@ def main(built=BUILT):
         {"direction": "rtl"},
         {"features": {"clig": False}},
     ]
+    for setting in settings:
+        setting["features"] = {**setting.get("features", {}), "calt": False}
     corpus = texts(original)
     compared = differences = 0
     for text in corpus:

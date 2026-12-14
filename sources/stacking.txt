@@ -1,0 +1,104 @@
+# Two-sign stacking (sources/stacking.py), the rule of the Thoth font: reading
+# from the start of a run, a sign takes the next sign into one block, the
+# first above the second, when both are half-block signs, or when one is a
+# half-block sign and the other a partner sign and the two fit in the block
+# unshrunk. Hand-drawn groups (the ligatures of features.fea) come first;
+# stacking only pairs the signs no group took. One Gardiner code per line;
+# "#" starts a comment.
+#
+# The half-block signs began as Thoth's list (half_block.txt) and were
+# measured again on the hieratic outlines (2026-12-14): a sign is half-block
+# when it is at most 512 units high (half the em) and at least as wide as the
+# bread t (X1, 347 units). Kept by name although narrower or higher, as in
+# Thoth: the stool p (Q3), the jar stand g (W11), the single stroke (Z1).
+# Never: the number signs (D50, I8, M12-M12H, V1-V1H, V20-V20H, Z4A,
+# Z15-Z15I, Z16-Z16H), written side by side, the higher value first.
+# Left out as tall in hieratic although on Thoth's list: E23, F23, I9, K3,
+# N11, O29, T7, V12, V31, Y1, Z2.
+
+[half-block]
+D4  # 𓁹
+D21  # 𓂋
+D24  # 𓂎
+D35  # 𓂜
+D36  # 𓂝
+D40  # 𓂡
+D41  # 𓂢
+D46  # 𓂧
+D49  # 𓂬
+D52  # 𓂸
+D54  # 𓂻
+F1  # 𓃾
+F16  # 𓄏
+F21  # 𓄔
+F32  # 𓄡
+F34  # 𓄣
+F46  # 𓄲
+F46A  # 𓄳
+F47  # 𓄴
+F47A  # 𓄵
+F48  # 𓄶
+F49  # 𓄷
+F51  # 𓄹
+G48  # 𓅸
+G49  # 𓅹
+I6  # 𓆎
+K1  # 𓆛
+M3  # 𓆱
+N1  # 𓇯
+N5  # 𓇳
+N16  # 𓇾
+N23  # 𓈇
+N25  # 𓈉
+N25A  # 𓈊
+N26  # 𓈋
+N29  # 𓈎
+N33A  # 𓈓
+N35  # 𓈖
+N37  # 𓈙
+N39  # 𓈜
+N41  # 𓈞
+O1  # 𓉐
+O34  # 𓊃
+O39  # 𓊌
+O48  # 𓊕
+O49  # 𓊖
+Q3  # 𓊪
+R4  # 𓊵
+S24  # 𓋭
+S32  # 𓋷
+T10  # 𓌔
+T11  # 𓌕
+T21  # 𓌡
+U6  # 𓌸
+U7  # 𓌻
+U15  # 𓍃
+U17  # 𓍅
+U21  # 𓍉
+V9  # 𓍶
+V13  # 𓍿
+V26  # 𓎙
+V30  # 𓎟
+W3  # 𓎱
+W3A  # 𓎲
+W10  # 𓎺
+W11  # 𓎼
+W24  # 𓏌
+X1  # 𓏏
+Y5  # 𓏠
+Z1  # 𓏤
+Z4  # 𓏭
+Aa1  # 𓐍
+Aa13  # 𓐛
+Aa14  # 𓐜
+Aa15  # 𓐝
+Aa16  # 𓐞
+
+# Thoth's partner signs that are not half-block in hieratic.
+[partners]
+D2  # 𓁷
+E34  # 𓃹
+G37  # 𓅪
+T28  # 𓌨
+V22  # 𓎔
+W22  # 𓏊
