@@ -36,6 +36,12 @@ tests/test_shaping.py checks the build against the new TTF.
 A redrawn glyph comes in as the designer drew it, so it leaves
 sources/cleaned-glyphs.json: build, then run sources/cleanoutlines.py again
 to clean what fontspector would warn about in the new glyphs.
+
+With --keep-dropped, what the new TTF no longer has stays in the UFO: a
+code point it drops is kept as the UFO draws it, and a ligature it drops
+keeps its rule and glyph. Only additions and redrawings come in:
+
+    python3 sources/ttfupdate.py --keep-dropped "Hoale Cursive (11).ttf"
 """
 import json
 import shutil
@@ -107,7 +113,7 @@ def rule(sequence, glyph_names, lig):
     return "    sub %s by %s;" % (" ".join(glyph_names[cp] for cp in sequence), lig)
 
 
-def main(new_path):
+def main(new_path, keep_dropped=False):
     old, new = TTFont(REFERENCE), TTFont(new_path)
     renames = json.loads(RENAMES.read_text())
     ufo = ufoLib2.Font.open(UFO)
@@ -118,7 +124,7 @@ def main(new_path):
     problems = []
 
     for cp in sorted(old_cmap):
-        if cp not in new_cmap:
+        if cp not in new_cmap and not keep_dropped:
             problems.append("U+%04X is gone from the new TTF" % cp)
 
     # Each glyph of the new TTF and its counterpart in the old one.
@@ -135,6 +141,7 @@ def main(new_path):
     for cp, name in new_cmap.items():
         codepoints.setdefault(name, []).append(cp)
     lig_glyphs = set(new_ligs.values())
+    dropped_lig_glyphs = {g for s, g in old_ligs.items() if s not in new_ligs}
     added, redrawn, new_names = [], [], {}
     for name in new.getGlyphOrder():
         if name in counterpart:
@@ -156,13 +163,15 @@ def main(new_path):
             new_names[name] = target
             for cp in codepoints[name]:
                 ufo_name[cp] = target
+        elif keep_dropped and name in dropped_lig_glyphs:
+            continue  # left over in the TTF from a ligature it dropped; the UFO keeps its own
         elif name not in lig_glyphs:
             problems.append("new glyph %s is neither encoded nor a ligature" % name)
 
     # Ligatures the new TTF dropped or added, as rules of features.fea.
     removed_rules, added_rules = [], []
     for sequence in old_ligs:
-        if sequence not in new_ligs:
+        if sequence not in new_ligs and not keep_dropped:
             line = rule(sequence, ufo_name, renames[old_ligs[sequence]])
             if line + "\n" not in features:
                 problems.append("no rule %r in features.fea" % line.strip())
@@ -235,4 +244,6 @@ def main(new_path):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    args = sys.argv[1:]
+    keep = "--keep-dropped" in args
+    sys.exit(main(next(a for a in args if a != "--keep-dropped"), keep_dropped=keep))

@@ -12,7 +12,7 @@
 
 Hieratic has no Unicode code points of its own: it is written with the code points of the Egyptian Hieroglyphs block (U+13000–U+1342F), and the font gives them hieratic shapes. Type or paste ordinary hieroglyph text and it shows in hieratic.
 
-- **Signs:** 344 hieroglyphs from Gardiner's sign list (U+13000–U+1342C), drawn as hieratic.
+- **Signs:** 358 hieroglyphs from Gardiner's sign list (U+13000–U+1342C), drawn as hieratic.
 - **Groups:** 170 hand-drawn ligatures. Where hieratic joins two or three signs into one group, the font replaces the sequence with one joined form, through the OpenType feature `clig`. Turn `clig` off (CSS `font-feature-settings: "clig" 0`; HarfBuzz `-clig`) to see the separate signs. To keep two particular signs apart, put a ZWNJ (U+200C) between them.
 - **Punctuation:** `! " # % ' * + , - . / : ; = ?`, the hyphens and dashes (U+2010–U+2014) and the curly quotes, drawn with the same pen as the signs.
 - **Latin:** the rest of the Google Fonts Latin core set, taken from Noto Sans, so the font also covers transliteration notes and digits.

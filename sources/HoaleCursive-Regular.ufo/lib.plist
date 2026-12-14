@@ -69,6 +69,8 @@
       <string>u13013</string>
       <string>u13014</string>
       <string>u13017</string>
+      <string>u1301C</string>
+      <string>u1301D</string>
       <string>u13020</string>
       <string>u13021</string>
       <string>u13024</string>
@@ -296,6 +298,7 @@
       <string>u132BD</string>
       <string>u132C0</string>
       <string>u132C1</string>
+      <string>u132C7</string>
       <string>u132DE</string>
       <string>u132E3</string>
       <string>u132E8</string>
@@ -314,6 +317,8 @@
       <string>u13314</string>
       <string>u13315</string>
       <string>u13317</string>
+      <string>u13318</string>
+      <string>u13319</string>
       <string>u1331E</string>
       <string>u13320</string>
       <string>u13321</string>
@@ -332,6 +337,7 @@
       <string>u13345</string>
       <string>u13349</string>
       <string>u1334B</string>
+      <string>u1334D</string>
       <string>u13351</string>
       <string>u13358</string>
       <string>u1335B</string>
@@ -366,12 +372,15 @@
       <string>u133A1</string>
       <string>u133A4</string>
       <string>u133AF</string>
+      <string>u133B1</string>
       <string>u133B8</string>
       <string>u133BA</string>
       <string>u133BC</string>
       <string>u133BF</string>
+      <string>u133C1</string>
       <string>u133C3</string>
       <string>u133C7</string>
+      <string>u133CA</string>
       <string>u133CC</string>
       <string>u133CE</string>
       <string>u133CF</string>
@@ -381,8 +390,11 @@
       <string>u133E0</string>
       <string>u133E4</string>
       <string>u133E5</string>
+      <string>u133EA</string>
       <string>u133ED</string>
+      <string>u133EF</string>
       <string>u133F2</string>
+      <string>u133F4</string>
       <string>u133F6</string>
       <string>u133FA</string>
       <string>u133FB</string>
@@ -571,6 +583,7 @@
       <string>u1340D_u133ED</string>
       <string>u1341B_u133E4</string>
       <string>u13193_u133CF_u131FE</string>
+      <string>u13216_u1339B_u131F3_u1339B</string>
     </array>
     <key>public.openTypeMeta</key>
     <dict>

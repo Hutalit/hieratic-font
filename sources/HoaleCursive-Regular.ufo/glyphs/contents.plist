@@ -74,6 +74,10 @@
     <string>u13014.glif</string>
     <key>u13017</key>
     <string>u13017.glif</string>
+    <key>u1301C</key>
+    <string>u1301C_.glif</string>
+    <key>u1301D</key>
+    <string>u1301D_.glif</string>
     <key>u13020</key>
     <string>u13020.glif</string>
     <key>u13021</key>
@@ -590,6 +594,8 @@
     <string>u13216_u132A_A_.glif</string>
     <key>u13216_u1337F</key>
     <string>u13216_u1337F_.glif</string>
+    <key>u13216_u1339B_u131F3_u1339B</key>
+    <string>u13216_u1339B__u131F_3_u1339B_.glif</string>
     <key>u13216_u133A1</key>
     <string>u13216_u133A_1.glif</string>
     <key>u13216_u133CC</key>
@@ -782,6 +788,8 @@
     <string>u132C_0.glif</string>
     <key>u132C1</key>
     <string>u132C_1.glif</string>
+    <key>u132C7</key>
+    <string>u132C_7.glif</string>
     <key>u132DE</key>
     <string>u132D_E_.glif</string>
     <key>u132E3</key>
@@ -822,6 +830,10 @@
     <string>u13315_u133C_C_.glif</string>
     <key>u13317</key>
     <string>u13317.glif</string>
+    <key>u13318</key>
+    <string>u13318.glif</string>
+    <key>u13319</key>
+    <string>u13319.glif</string>
     <key>u1331E</key>
     <string>u1331E_.glif</string>
     <key>u13320</key>
@@ -860,6 +872,8 @@
     <string>u13349.glif</string>
     <key>u1334B</key>
     <string>u1334B_.glif</string>
+    <key>u1334D</key>
+    <string>u1334D_.glif</string>
     <key>u13351</key>
     <string>u13351.glif</string>
     <key>u13358</key>
@@ -944,6 +958,8 @@
     <string>u133A_4.glif</string>
     <key>u133AF</key>
     <string>u133A_F_.glif</string>
+    <key>u133B1</key>
+    <string>u133B_1.glif</string>
     <key>u133B8</key>
     <string>u133B_8.glif</string>
     <key>u133BA</key>
@@ -952,10 +968,14 @@
     <string>u133B_C_.glif</string>
     <key>u133BF</key>
     <string>u133B_F_.glif</string>
+    <key>u133C1</key>
+    <string>u133C_1.glif</string>
     <key>u133C3</key>
     <string>u133C_3.glif</string>
     <key>u133C7</key>
     <string>u133C_7.glif</string>
+    <key>u133CA</key>
+    <string>u133C_A_.glif</string>
     <key>u133CC</key>
     <string>u133C_C_.glif</string>
     <key>u133CC_u133A1</key>
@@ -1018,6 +1038,8 @@
     <string>u133E_4.glif</string>
     <key>u133E5</key>
     <string>u133E_5.glif</string>
+    <key>u133EA</key>
+    <string>u133E_A_.glif</string>
     <key>u133ED</key>
     <string>u133E_D_.glif</string>
     <key>u133ED_u1316A</key>
@@ -1026,8 +1048,12 @@
     <string>u133E_D__u133C_F_.glif</string>
     <key>u133ED_u133DB</key>
     <string>u133E_D__u133D_B_.glif</string>
+    <key>u133EF</key>
+    <string>u133E_F_.glif</string>
     <key>u133F2</key>
     <string>u133F_2.glif</string>
+    <key>u133F4</key>
+    <string>u133F_4.glif</string>
     <key>u133F6</key>
     <string>u133F_6.glif</string>
     <key>u133FA</key>

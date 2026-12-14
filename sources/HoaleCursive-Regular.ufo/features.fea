@@ -182,6 +182,7 @@ lookup hieratic_ligatures {
     sub u1340D u133ED by u1340D_u133ED;
     sub u1341B u133E4 by u1341B_u133E4;
     sub u13193 u133CF u131FE by u13193_u133CF_u131FE;
+    sub u13216 u1339B u131F3 u1339B by u13216_u1339B_u131F3_u1339B;
 } hieratic_ligatures;
 
 feature clig {

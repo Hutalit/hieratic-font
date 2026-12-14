@@ -429,6 +429,13 @@ def main(argv):
         record[name] = {"from": record.get(name, {}).get("from", digest(before)), "to": digest(after)}
     if not dry:
         ufo.save()
+        # Saving can still change the drawing (a closing line back to the
+        # start point is left implicit), so the cleaned digest is taken from
+        # the saved glyph, as sources/ttfupdate.py will read it.
+        saved = ufoLib2.Font.open(UFO)
+        for name in record:
+            if name in todo and name in saved:
+                record[name]["to"] = digest(drawing(saved[name]))
         CLEANED.write_text(json.dumps(dict(sorted(record.items())), indent=1) + "\n")
     print("%s %d glyphs" % ("would clean" if dry else "cleaned", count))
     return 0
