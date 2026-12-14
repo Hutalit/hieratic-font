@@ -20,7 +20,9 @@ Latin and the default script, left to right and right to left, and with the
 stacking) switched off.
 
 When the font is redesigned on purpose, this test is expected to fail; update
-the reference TTF together with that change.
+the reference TTF together with that change. Spacing the repository changes
+on purpose is listed in RESPACED (glyph: extra advance width), and the
+expected advance of those glyphs is adjusted by it.
 
     python3 tests/test_shaping.py [built.ttf]
 """
@@ -33,6 +35,11 @@ import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
+
+# Glyphs the repository respaces on purpose, with the advance width it adds:
+# plus and equal are widened (and centred) to 586, the width of the other
+# math signs from Noto Sans (fontspector math_signs_width).
+RESPACED = {"plus": 48, "equal": 12}
 ORIGINAL = ROOT / "tests/reference/HoaleCursive-Original.ttf"
 BUILT = ROOT / "fonts/ttf/HoaleEgyptianHieratic-Regular.ttf"
 RENAMES = ROOT / "tests/reference/glyph-renames.json"
@@ -113,7 +120,10 @@ def main(built=BUILT):
     compared = differences = 0
     for text in corpus:
         for setting in settings:
-            a = [(renames[g[0]],) + g[1:] for g in old.shape(text, **setting)]
+            a = [
+                (renames[g[0]], g[1], g[2] + RESPACED.get(renames[g[0]], 0)) + g[3:]
+                for g in old.shape(text, **setting)
+            ]
             b = new.shape(text, **setting)
             compared += 1
             if a != b:
