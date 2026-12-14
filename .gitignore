@@ -40,3 +40,5 @@ Thumbs.db
 *（自动存储）.*
 *（已自動儲存）.*
 sources/__pycache__/
+
+out
