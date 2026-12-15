@@ -60,6 +60,7 @@
       <string>quotedblright</string>
       <string>u13000</string>
       <string>u13001</string>
+      <string>u13002</string>
       <string>u13003</string>
       <string>u13004</string>
       <string>u13005</string>
@@ -69,12 +70,16 @@
       <string>u13009</string>
       <string>u1300A</string>
       <string>u1300B</string>
+      <string>u1300C</string>
+      <string>u1300D</string>
       <string>u1300E</string>
       <string>u1300F</string>
       <string>u13010</string>
       <string>u13011</string>
+      <string>u13012</string>
       <string>u13013</string>
       <string>u13014</string>
+      <string>u13015</string>
       <string>u13017</string>
       <string>u1301C</string>
       <string>u1301D</string>

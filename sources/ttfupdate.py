@@ -21,7 +21,7 @@ only what changed in between:
   drawn as components of others, the Latin from Noto Sans) and its edits stay.
 Outlines are copied the way sources/ttf2ufo.py did: contours reversed to the
 PostScript direction a UFO expects. Glyphs drawn as components of a redrawn
-glyph follow it.
+glyph follow it, and a plain copy of it also takes its new advance.
 
 The script stops without writing anything if a glyph it would redraw was
 edited in the UFO (it no longer matches the old TTF, and is not one that
@@ -198,6 +198,18 @@ def main(new_path, keep_dropped=False):
         print("Nothing written:\n  " + "\n  ".join(problems))
         return 1
 
+    # Copies: glyphs that are one component of a redrawn glyph, unmoved and as
+    # wide as it. They take its new advance too.
+    copies = [
+        (g, g.components[0].baseGlyph)
+        for g in ufo
+        if len(g.components) == 1
+        and not len(g)
+        and tuple(g.components[0].transformation) == (1, 0, 0, 1, 0, 0)
+        and g.components[0].baseGlyph in {t for _, t in redrawn}
+        and g.width == ufo[g.components[0].baseGlyph].width
+    ]
+
     glyph_set = new.getGlyphSet()
     for name, target in added + redrawn:
         glyph = ufo[target] if target in ufo else ufo.newGlyph(target)
@@ -206,6 +218,8 @@ def main(new_path, keep_dropped=False):
         glyph.width = new["hmtx"][name][0]
         glyph.unicodes = sorted(codepoints.get(name, []))
         glyph_set[name].draw(ReverseContourPen(glyph.getPen()))
+    for glyph, base in copies:
+        glyph.width = ufo[base].width
 
     for line in removed_rules:
         features = features.replace(line + "\n", "", 1)

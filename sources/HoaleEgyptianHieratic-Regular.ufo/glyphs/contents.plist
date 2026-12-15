@@ -52,6 +52,8 @@
     <string>u13000.glif</string>
     <key>u13001</key>
     <string>u13001.glif</string>
+    <key>u13002</key>
+    <string>u13002.glif</string>
     <key>u13003</key>
     <string>u13003.glif</string>
     <key>u13004</key>
@@ -70,6 +72,10 @@
     <string>u1300A_.glif</string>
     <key>u1300B</key>
     <string>u1300B_.glif</string>
+    <key>u1300C</key>
+    <string>u1300C_.glif</string>
+    <key>u1300D</key>
+    <string>u1300D_.glif</string>
     <key>u1300E</key>
     <string>u1300E_.glif</string>
     <key>u1300F</key>
@@ -78,10 +84,14 @@
     <string>u13010.glif</string>
     <key>u13011</key>
     <string>u13011.glif</string>
+    <key>u13012</key>
+    <string>u13012.glif</string>
     <key>u13013</key>
     <string>u13013.glif</string>
     <key>u13014</key>
     <string>u13014.glif</string>
+    <key>u13015</key>
+    <string>u13015.glif</string>
     <key>u13017</key>
     <string>u13017.glif</string>
     <key>u1301C</key>
